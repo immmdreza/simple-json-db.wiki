@@ -1,21 +1,22 @@
-Welcome to the simple-json-db wiki!
+# Simple Json Database
 
-This is a simple user friendly json db, for fun projects!
+This is a simple database with a rich ORM that stores data as JSON objects.
 
-## Models
+## Goals
 
-Create models that represents your data, as fast as lighting.
+- Implement an ORM from python to JSON. With this you can easily map python objects to json and reverse.
+- Implement something Highly strong type and super type hinted.
+- Implement something async.
+- Implement a database that is highly queryable.
+- Implement a simple database that you can use everywhere.
+- Implement something user-friendly just like python itself.
 
-![Create Model](https://raw.githubusercontent.com/immmdreza/simple-json-db/master/srceenshots/create_model.png)
+```py
+async with engine.students.get_queryable() as students:
+    async for student in (students
+            .include(lambda s: s.grade_data)
+            .where(lambda s: any(g.grade < 10 for g in s.grade_data))):
+        engine.students.delete(student)
 
-## Engine
-
-Create an engine, the house of collections of you models.
-
-![Create Engine](https://raw.githubusercontent.com/immmdreza/simple-json-db/master/srceenshots/create_engine.png)
-
-## Fire up
-
-Now it’s time to play with the most friendliest api you ever seen.
-
-![Play With](https://raw.githubusercontent.com/immmdreza/simple-json-db/master/srceenshots/play_with.png)
+await engine.students.save_changes_async()
+```
